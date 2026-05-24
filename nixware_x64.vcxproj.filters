@@ -566,9 +566,6 @@
     <ClInclude Include="features\miscellaneous\entity_cache.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="hooks\handles\view_render\read_pixels.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
