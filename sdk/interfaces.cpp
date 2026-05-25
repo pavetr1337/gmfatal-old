@@ -145,11 +145,13 @@ void interfaces::initialize()
 	if (!physics_surface_props)
 		throw;
 
-	void* move_helper_ptr = memory::pattern_scanner(xorstr("client.dll"), xorstr("48 89 05 ? ? ? ? E9 ? ? ? ? CC CC CC CC CC CC 48 83 EC 28"));
-	if (move_helper_ptr) {
-		move_helper_addr = (i_move_helper**)memory::relative_to_absolute((uintptr_t)move_helper_ptr, 0x3, 7);
-		move_helper = *move_helper_addr;
-	}
+	//void* move_helper_ptr = memory::pattern_scanner(xorstr("client.dll"), xorstr("48 89 05 ? ? ? ? E9 ? ? ? ? CC CC CC CC CC CC 48 83 EC 28"));
+	//if (move_helper_ptr) {
+	//	move_helper_addr = (i_move_helper**)memory::relative_to_absolute((uintptr_t)move_helper_ptr, 0x3, 7);
+	//	move_helper = *move_helper_addr;
+	//}
+
+	move_helper = memory::get_vmt_from_instruction<i_move_helper>((uintptr_t)memory::pattern_scanner(xorstr("client.dll"), xorstr("48 89 05 ? ? ? ? E9 ? ? ? ? CC CC CC CC CC CC 48 83 EC 28")));
 
 	if (!move_helper) {
 		MessageBoxA(NULL, xorstr("Failed to find MoveHelper!"), xorstr("Fatal Error"), MB_OK | MB_ICONERROR);
@@ -215,28 +217,9 @@ void interfaces::initialize()
 
 	// Try finding GlobalVars via patterns (more reliable)
 	void* gv_ptr = memory::pattern_scanner(xorstr("client.dll"), xorstr("48 8B 0D ? ? ? ? 33 FF 48 89 7C 24"));
-	if (!gv_ptr)
-		gv_ptr = memory::pattern_scanner(xorstr("client.dll"), xorstr("48 8B 0D ? ? ? ? 41 8D 43 01")); // Fallback pattern
-
-	if (gv_ptr) {
-		global_vars_addr = (c_global_vars**)memory::relative_to_absolute((uintptr_t)gv_ptr, 0x3, 7);
-	}
-
-	// Fallback to hardcoded offsets if patterns fail or result in invalid pointers
-	if (!global_vars_addr || !*global_vars_addr || (uintptr_t)*global_vars_addr < client_base) {
-		global_vars_addr = (c_global_vars**)(client_base + 0x874DB8);
-		
-		if (!global_vars_addr || !*global_vars_addr || (uintptr_t)*global_vars_addr < client_base) {
-			global_vars_addr = (c_global_vars**)(client_base + 0x875DB8);
-		}
-	}
-
-	if (global_vars_addr)
+	global_vars_addr = (c_global_vars**)memory::relative_to_absolute((uintptr_t)gv_ptr, 0x3, 7);
+	if (global_vars_addr) {
 		global_vars = *global_vars_addr;
-
-	if (!global_vars) {
-		MessageBoxA(NULL, xorstr("Failed to find GlobalVars!"), xorstr("Fatal Error"), MB_OK | MB_ICONERROR);
-		throw;
 	}
 
 	// Try finding ClientState - update pattern and offset

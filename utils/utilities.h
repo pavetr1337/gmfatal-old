@@ -13,7 +13,7 @@ namespace utilities
 	bool is_key_pressed(ImGuiKey key);
 	void trace_line(c_vector start, c_vector end, unsigned int mask, c_base_entity* skip, trace_t* trace);
 	int time_to_ticks(float time);
-	float ticks_to_time(int ticks);
+	double ticks_to_time(int ticks);
 	float get_fov(const q_angle& from, const q_angle& to);
 	bool screen_transform(const c_vector& in, c_vector* out);
 	bool world_to_screen(const c_vector& in, c_vector* out);

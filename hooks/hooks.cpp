@@ -36,6 +36,7 @@ void hooks::initialize()
 
     if (!min_hook.create_hook((LPVOID)memory::get_virtual((PVOID**)interfaces::engine, 20), &handles::set_view_angles, (LPVOID*)&handles::originals::set_view_angles))
         throw;
+    //
 
     if (!min_hook.create_hook((LPVOID)memory::get_virtual((PVOID**)interfaces::view_render, 6), &handles::render_view, (LPVOID*)&handles::originals::render_view))
         throw;
@@ -48,7 +49,7 @@ void hooks::initialize()
 
     if (!min_hook.create_hook((LPVOID)memory::get_virtual((PVOID**)interfaces::client_mode_shared, 16), &handles::override_view, (LPVOID*)&handles::originals::override_view))
         throw;
-
+    //
     if (!min_hook.create_hook((LPVOID)memory::pattern_scanner(xorstr("gameoverlayrenderer64.dll"), xorstr("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 54 41 56 41 57 48 81 EC ? ? ? ? 4C 8B A4 24 ? ? ? ?")), &handles::present, (LPVOID*)&handles::originals::present))
         throw;
 

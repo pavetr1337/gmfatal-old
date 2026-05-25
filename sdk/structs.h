@@ -266,11 +266,13 @@ public:
 		*(bool*)((uintptr_t)this + offset) = value;
 	}
 
-	int* get_tick_base()
+	int& get_tick_base()
 	{
 		static uintptr_t offset = netvars::get().get_offset(xorstr("DT_GMOD_Player"), xorstr("m_nTickBase"));
-		if (!offset) offset = 0x2D30; // Dumper fallback
-		return (int*)((uintptr_t)this + offset);
+		return *(int*)((uintptr_t)this + offset);
+		//static uintptr_t offset = netvars::get().get_offset(xorstr("DT_GMOD_Player"), xorstr("m_nTickBase"));
+		//if (!offset) offset = 0x2D30; // Dumper fallback
+		//return (int*)((uintptr_t)this + offset);
 	}
 
 	int* next_think_tick()

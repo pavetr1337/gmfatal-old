@@ -14,7 +14,7 @@ void entity_cache::update() {
         return;
     }
 
-    float curtime = interfaces::global_vars->curtime;
+    double curtime = interfaces::global_vars->curtime;
 
     // Clear stale data
     static float last_clear_time = 0.0f;

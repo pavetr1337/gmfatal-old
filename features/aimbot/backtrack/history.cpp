@@ -42,7 +42,7 @@ float history::get_lerp_time()
 
 int history::estimate_server_arrive_tick()
 {
-	int tick = interfaces::global_vars->tick_count + 1;
+	uint64_t tick = interfaces::global_vars->tick_count + 1;
 
 	c_net_channel* net_channel = interfaces::engine->get_net_channel();
 	if (net_channel)

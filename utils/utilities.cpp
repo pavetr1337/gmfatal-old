@@ -116,7 +116,7 @@ int utilities::time_to_ticks(float time)
 	return (int)(0.5f + time / interfaces::global_vars->interval_per_tick);
 }
 
-float utilities::ticks_to_time(int ticks)
+double utilities::ticks_to_time(int ticks)
 {
 	return interfaces::global_vars->interval_per_tick * ticks;
 }

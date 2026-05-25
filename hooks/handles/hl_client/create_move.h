@@ -1,12 +1,12 @@
 void __fastcall hooks::handles::create_move(c_hl_client* client, int sequence_number, float input_sample_frametime, bool active)
 {
-	interfaces::update();
+	//interfaces::update();
 	originals::create_move(client, sequence_number, input_sample_frametime, active);
 
 	c_user_cmd* cmd = interfaces::input->get_user_cmd(sequence_number);
 	c_verified_user_cmd* verified_cmd = interfaces::input->get_verified_user_cmd(sequence_number);
 
-	if (!cmd || !cmd->command_number)
+	if (!cmd || !cmd->command_number || !verified_cmd)
 		return;
 
 	globals::lastCmd = *cmd;
@@ -45,13 +45,13 @@ void __fastcall hooks::handles::create_move(c_hl_client* client, int sequence_nu
 
 	c_user_cmd old_cmd = *cmd;
 
-	engine_prediction::start(cmd);
+	//engine_prediction::start(cmd);
 	aimbot::run(cmd);
 	rage::aimbot(cmd);
-	engine_prediction::end(cmd);
+	//engine_prediction::end(cmd);
 	predict_spread::run(cmd);
 
-	// Save aimbot-corrected angles before antiaim scrambles them
+	//// Save aimbot-corrected angles before antiaim scrambles them
 	q_angle real_angles = cmd->view_angles;
 
 	bool send_packet = fakelags::run(cmd);
